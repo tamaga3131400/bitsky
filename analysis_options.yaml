@@ -1,0 +1,20 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+plugins:
+  riverpod_lint: ^3.2.0
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - lib/l10n/app_localizations*.dart
+    - build/**
+    - android/**
+    - ios/**
+    - macos/**
+    - third_party/**
+
+linter:
+  rules:
+    # App, keine Bibliothek: Doku nur dort, wo sie etwas erklärt.
+    public_member_api_docs: false

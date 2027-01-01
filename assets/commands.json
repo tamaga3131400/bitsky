@@ -1,0 +1,980 @@
+{
+  "placeholders": {
+    "folder": {
+      "de": "Ordner",
+      "en": "Folder",
+      "tr": "Klasör"
+    },
+    "file": {
+      "de": "Datei",
+      "en": "File",
+      "tr": "Dosya"
+    },
+    "service": {
+      "de": "Dienst",
+      "en": "Service",
+      "tr": "Servis"
+    },
+    "container": {
+      "de": "Container",
+      "en": "Container",
+      "tr": "Konteyner"
+    },
+    "domain": {
+      "de": "Domain",
+      "en": "Domain",
+      "tr": "Alan adı"
+    },
+    "database": {
+      "de": "Datenbank",
+      "en": "Database",
+      "tr": "Veritabanı"
+    },
+    "port": {
+      "de": "Port",
+      "en": "Port",
+      "tr": "Port"
+    },
+    "jail": {
+      "de": "Bereich",
+      "en": "Jail",
+      "tr": "Bölüm (jail)"
+    },
+    "address": {
+      "de": "IP-Adresse",
+      "en": "IP address",
+      "tr": "IP adresi"
+    },
+    "path": {
+      "de": "Pfad zu Nextcloud",
+      "en": "Path to Nextcloud",
+      "tr": "Nextcloud'un yolu"
+    },
+    "repo": {
+      "de": "Ablage der Sicherung",
+      "en": "Backup repository",
+      "tr": "Yedeklerin yeri"
+    },
+    "new_key": {
+      "de": "Name für den neuen Schlüssel",
+      "en": "Name for the new key",
+      "value": "id_ed25519",
+      "tr": "Yeni anahtarın adı"
+    },
+    "key": {
+      "de": "Name der Schlüsseldatei",
+      "en": "Name of the key file",
+      "value": "id_ed25519",
+      "tr": "Anahtar dosyası"
+    },
+    "user": {
+      "de": "Benutzer auf dem anderen Server",
+      "en": "User on the other server",
+      "tr": "Öbür sunucudaki kullanıcı"
+    },
+    "host": {
+      "de": "Adresse des anderen Servers",
+      "en": "Address of the other server",
+      "tr": "Öbür sunucunun adresi"
+    },
+    "ssh_port": {
+      "de": "SSH-Port des anderen Servers",
+      "en": "SSH port of the other server",
+      "value": "22",
+      "tr": "SSH portu"
+    },
+    "source": {
+      "de": "Was kopieren? (Pfad)",
+      "en": "Copy what? (path)",
+      "tr": "Ne kopyalansın? (yol)"
+    },
+    "target": {
+      "de": "Wohin? (Pfad)",
+      "en": "Copy where? (path)",
+      "tr": "Nereye? (yol)"
+    },
+    "archive": {
+      "de": "Name des Archivs",
+      "en": "Name of the archive",
+      "tr": "Arşivin adı"
+    }
+  },
+  "packs": [
+    {
+      "id": "system",
+      "title": {
+        "de": "System",
+        "en": "System",
+        "tr": "Sistem"
+      },
+      "commands": [
+        {
+          "title": {
+            "de": "Speicherplatz",
+            "en": "Disk space",
+            "tr": "Disk doluluğu"
+          },
+          "text": "df -hT -x tmpfs -x devtmpfs -x overlay"
+        },
+        {
+          "title": {
+            "de": "Größte Ordner",
+            "en": "Largest folders",
+            "tr": "En büyük klasörler"
+          },
+          "text": "du -xh --max-depth=1 {{folder}} 2>/dev/null | sort -rh | head -20"
+        },
+        {
+          "title": {
+            "de": "Arbeitsspeicher",
+            "en": "Memory",
+            "tr": "Hâfıza (RAM)"
+          },
+          "text": "free -h"
+        },
+        {
+          "title": {
+            "de": "Auslastung",
+            "en": "Load",
+            "tr": "Sistem yükü"
+          },
+          "text": "uptime"
+        },
+        {
+          "title": {
+            "de": "Programme mit dem meisten Speicher",
+            "en": "Processes using the most memory",
+            "tr": "En çok hâfıza kullanan programlar"
+          },
+          "text": "ps aux --sort=-%mem | head -15"
+        },
+        {
+          "title": {
+            "de": "Fehlgeschlagene Dienste",
+            "en": "Failed services",
+            "tr": "Çalışmayan servisler"
+          },
+          "text": "systemctl --failed --no-pager"
+        },
+        {
+          "title": {
+            "de": "Zustand eines Dienstes",
+            "en": "Status of a service",
+            "tr": "Servisin hâli"
+          },
+          "text": "systemctl status {{service}} --no-pager"
+        },
+        {
+          "title": {
+            "de": "Dienst neu starten",
+            "en": "Restart a service",
+            "tr": "Servisi yeniden başlat"
+          },
+          "text": "sudo systemctl restart {{service}}",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Protokoll eines Dienstes",
+            "en": "Log of a service",
+            "tr": "Servis kayıtları"
+          },
+          "text": "journalctl -u {{service}} -n 100 --no-pager"
+        },
+        {
+          "title": {
+            "de": "Protokoll live mitlesen",
+            "en": "Follow a service log",
+            "tr": "Kayıtları canlı izle"
+          },
+          "text": "journalctl -u {{service}} -f",
+          "hint": {
+            "de": "Beenden mit Strg+C.",
+            "en": "Stop with Ctrl+C.",
+            "tr": "Ctrl+C ile biter."
+          }
+        },
+        {
+          "title": {
+            "de": "Fehler seit heute",
+            "en": "Errors since today",
+            "tr": "Bugünkü hatalar"
+          },
+          "text": "journalctl -p err --since today --no-pager"
+        },
+        {
+          "title": {
+            "de": "Geplante Aufgaben",
+            "en": "Scheduled tasks",
+            "tr": "Zamanlanmış işler"
+          },
+          "text": "systemctl list-timers --all --no-pager"
+        },
+        {
+          "title": {
+            "de": "Verfügbare Updates",
+            "en": "Available updates",
+            "tr": "Bekleyen güncellemeler"
+          },
+          "text": "sudo apt update && apt list --upgradable",
+          "hint": {
+            "de": "Lädt nur die Liste neu und installiert nichts.",
+            "en": "Only refreshes the list, installs nothing.",
+            "tr": "Yalnız listeyi yeniler, hiçbir şey kurmaz."
+          }
+        },
+        {
+          "title": {
+            "de": "Updates installieren",
+            "en": "Install updates",
+            "tr": "Güncellemeleri kur"
+          },
+          "text": "sudo apt upgrade",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Neustart nötig?",
+            "en": "Restart needed?",
+            "tr": "Yeniden başlatmak lâzım mı?"
+          },
+          "text": "[ -f /var/run/reboot-required ] && cat /var/run/reboot-required.pkgs || echo no"
+        },
+        {
+          "title": {
+            "de": "Server neu starten",
+            "en": "Restart the server",
+            "tr": "Sunucuyu yeniden başlat"
+          },
+          "text": "sudo reboot",
+          "changes": true,
+          "hint": {
+            "de": "Trennt alle Verbindungen. Der Server ist einige Minuten nicht erreichbar.",
+            "en": "Drops all connections. The server is unreachable for a few minutes.",
+            "tr": "Bütün bağlantılar kesilir. Sunucuya birkaç dakika ulaşılamaz."
+          }
+        }
+      ]
+    },
+    {
+      "id": "copy",
+      "title": {
+        "de": "Kopieren und Schlüssel",
+        "en": "Copying and keys",
+        "tr": "Kopyalama ve anahtarlar"
+      },
+      "commands": [
+        {
+          "title": {
+            "de": "Neuen SSH-Schlüssel erzeugen",
+            "en": "Create a new SSH key",
+            "tr": "Yeni SSH anahtarı yap"
+          },
+          "text": "mkdir -p -m 700 ~/.ssh && ssh-keygen -t ed25519 -f ~/.ssh/{{new_key}}",
+          "hint": {
+            "de": "Erzeugt auf diesem Server zwei Dateien: den privaten Schlüssel, der hier bleibt, und den öffentlichen mit der Endung .pub, der auf den anderen Server kommt. Fragt das Programm, ob es eine Datei überschreiben soll, gibt es den Schlüssel schon: Dann n eingeben und einen anderen Namen nehmen.",
+            "en": "Creates two files on this server: the private key, which stays here, and the public one ending in .pub, which goes to the other server. If it asks whether to overwrite a file, that key already exists: enter n and use another name.",
+            "tr": "Bu sunucuda iki dosya yapar: burada kalan gizli anahtar ve öbür sunucuya konan, sonu .pub ile biten açık anahtar. Program bir dosyanın üzerine yazayım mı diye sorarsa, anahtar zaten var demektir: O zaman n yazın ve başka bir isim seçin."
+          }
+        },
+        {
+          "title": {
+            "de": "Öffentlichen Schlüssel anzeigen",
+            "en": "Show the public key",
+            "tr": "Açık anahtarı göster"
+          },
+          "text": "cat ~/.ssh/{{key}}.pub",
+          "hint": {
+            "de": "Diese Zeile darfst du weitergeben. Die Datei ohne .pub nie.",
+            "en": "You may share this line. Never share the file without .pub.",
+            "tr": "Bu satırı başkasına verebilirsiniz. Sonunda .pub olmayan dosyayı asla."
+          }
+        },
+        {
+          "title": {
+            "de": "Schlüssel auf den anderen Server bringen",
+            "en": "Install the key on the other server",
+            "tr": "Anahtarı öbür sunucuya gönder"
+          },
+          "text": "ssh-copy-id -i ~/.ssh/{{key}}.pub -p {{ssh_port}} {{user}}@{{host}}",
+          "changes": true,
+          "hint": {
+            "de": "Danach meldet sich dieser Server beim anderen ohne Passwort an. Dafür muss dort die Anmeldung mit Passwort noch einmal klappen. Ist sie gesperrt, trage die .pub-Zeile dort selbst in ~/.ssh/authorized_keys ein.",
+            "en": "After this, this server signs in to the other one without a password. Password sign-in must still work there once. If it is disabled, add the .pub line to ~/.ssh/authorized_keys there yourself.",
+            "tr": "Bundan sonra bu sunucu öbürüne şifresiz girer. Bunun için orada şifreyle giriş bir defa daha mümkün olmalı. Kapalıysa .pub satırını orada ~/.ssh/authorized_keys dosyasına kendiniz ekleyin."
+          }
+        },
+        {
+          "title": {
+            "de": "Verbindung zum anderen Server testen",
+            "en": "Test the connection to the other server",
+            "tr": "Öbür sunucuyla bağlantıyı dene"
+          },
+          "text": "ssh -i ~/.ssh/{{key}} -p {{ssh_port}} {{user}}@{{host}} hostname",
+          "hint": {
+            "de": "Klappt es, erscheint der Name des anderen Servers.",
+            "en": "If it works, the name of the other server appears.",
+            "tr": "Olursa öbür sunucunun adı görünür."
+          }
+        },
+        {
+          "title": {
+            "de": "Fingerabdruck eines Schlüssels",
+            "en": "Fingerprint of a key",
+            "tr": "Anahtarın parmak izi"
+          },
+          "text": "ssh-keygen -lf ~/.ssh/{{key}}.pub"
+        },
+        {
+          "title": {
+            "de": "Passphrase eines Schlüssels ändern",
+            "en": "Change the passphrase of a key",
+            "tr": "Anahtarın şifresini değiştir"
+          },
+          "text": "ssh-keygen -p -f ~/.ssh/{{key}}",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Wer darf sich hier anmelden?",
+            "en": "Who may sign in here?",
+            "tr": "Buraya kim girebilir?"
+          },
+          "text": "ssh-keygen -lf ~/.ssh/authorized_keys",
+          "hint": {
+            "de": "Zeigt die Schlüssel, die für deinen Benutzer eingetragen sind.",
+            "en": "Shows the keys installed for your user.",
+            "tr": "Sizin kullanıcınız için kayıtlı anahtarları gösterir."
+          }
+        },
+        {
+          "title": {
+            "de": "SCP: Datei auf den anderen Server",
+            "en": "SCP: file to the other server",
+            "tr": "SCP: Dosyayı öbür sunucuya gönder"
+          },
+          "text": "scp -P {{ssh_port}} {{source}} {{user}}@{{host}}:{{target}}",
+          "changes": true,
+          "hint": {
+            "de": "Gut für einzelne Dateien. Gibt es dort schon eine Datei mit dem Namen, wird sie überschrieben. Beispiel für das Ziel: /var/backups/",
+            "en": "Good for single files. An existing file with that name is overwritten. Example for the destination: /var/backups/",
+            "tr": "Tek dosyalar için iyidir. Orada aynı isimli bir dosya varsa üzerine yazılır. Hedef için misal: /var/backups/"
+          }
+        },
+        {
+          "title": {
+            "de": "SCP: Datei vom anderen Server holen",
+            "en": "SCP: file from the other server",
+            "tr": "SCP: Dosyayı öbür sunucudan al"
+          },
+          "text": "scp -P {{ssh_port}} {{user}}@{{host}}:{{source}} {{target}}",
+          "changes": true,
+          "hint": {
+            "de": "Ein Punkt als Ziel heißt: in den Ordner, in dem du gerade bist.",
+            "en": "A dot as destination means: into the folder you are in.",
+            "tr": "Hedefe nokta koyarsanız, şu an içinde bulunduğunuz klasöre gelir."
+          }
+        },
+        {
+          "title": {
+            "de": "SCP: Ordner auf den anderen Server",
+            "en": "SCP: folder to the other server",
+            "tr": "SCP: Klasörü öbür sunucuya gönder"
+          },
+          "text": "scp -r -P {{ssh_port}} {{source}} {{user}}@{{host}}:{{target}}",
+          "changes": true,
+          "hint": {
+            "de": "Überträgt immer alles. Bei großen Ordnern ist rsync besser.",
+            "en": "Always transfers everything. For large folders rsync is better.",
+            "tr": "Her defasında hepsini gönderir. Büyük klasörlerde rsync daha iyidir."
+          }
+        },
+        {
+          "title": {
+            "de": "rsync: Probelauf, ändert nichts",
+            "en": "rsync: dry run, changes nothing",
+            "tr": "rsync: Prova, hiçbir şeyi değiştirmez"
+          },
+          "text": "rsync -avn -e 'ssh -p {{ssh_port}}' {{source}}/ {{user}}@{{host}}:{{target}}/",
+          "hint": {
+            "de": "Zeigt nur, was übertragen würde. Am besten immer zuerst. rsync muss auf beiden Servern installiert sein.",
+            "en": "Only shows what would be transferred. Best done first. rsync must be installed on both servers.",
+            "tr": "Yalnız neyin gideceğini gösterir. En iyisi, her zaman önce bunu yapmaktır. rsync iki sunucuda da kurulu olmalı."
+          }
+        },
+        {
+          "title": {
+            "de": "rsync: Ordner auf den anderen Server",
+            "en": "rsync: folder to the other server",
+            "tr": "rsync: Klasörü öbür sunucuya gönder"
+          },
+          "text": "rsync -avP -e 'ssh -p {{ssh_port}}' {{source}}/ {{user}}@{{host}}:{{target}}/",
+          "changes": true,
+          "hint": {
+            "de": "Kopiert den Inhalt des Ordners und überträgt nur, was neu oder geändert ist. Nach einem Abbruch einfach noch einmal starten.",
+            "en": "Copies the contents of the folder and transfers only what is new or changed. After an interruption just start it again.",
+            "tr": "Klasörün içindekileri kopyalar, yalnız yeni veya değişmiş olanları gönderir. Yarıda kalırsa bir daha başlatmak kâfi."
+          }
+        },
+        {
+          "title": {
+            "de": "rsync: Ordner vom anderen Server holen",
+            "en": "rsync: folder from the other server",
+            "tr": "rsync: Klasörü öbür sunucudan al"
+          },
+          "text": "rsync -avP -e 'ssh -p {{ssh_port}}' {{user}}@{{host}}:{{source}}/ {{target}}/",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "rsync: mit einem bestimmten Schlüssel",
+            "en": "rsync: with a specific key",
+            "tr": "rsync: Belli bir anahtarla"
+          },
+          "text": "rsync -avP -e 'ssh -i ~/.ssh/{{key}} -p {{ssh_port}}' {{source}}/ {{user}}@{{host}}:{{target}}/",
+          "changes": true,
+          "hint": {
+            "de": "Wenn der Schlüssel nicht id_ed25519 oder id_rsa heißt.",
+            "en": "If the key is not named id_ed25519 or id_rsa.",
+            "tr": "Anahtarın adı id_ed25519 veya id_rsa değilse."
+          }
+        },
+        {
+          "title": {
+            "de": "rsync: genau spiegeln",
+            "en": "rsync: exact mirror",
+            "tr": "rsync: Tıpatıp aynısını yap"
+          },
+          "text": "rsync -avP --delete -e 'ssh -p {{ssh_port}}' {{source}}/ {{user}}@{{host}}:{{target}}/",
+          "changes": true,
+          "hint": {
+            "de": "Löscht am Ziel alles, was es in der Quelle nicht gibt. Vorher unbedingt den Probelauf machen und das Ziel prüfen.",
+            "en": "Deletes everything at the destination that is not in the source. Do the dry run first and check the destination.",
+            "tr": "Kaynakta olmayan her şeyi hedefte siler. Önce mutlaka provayı yapın ve hedefe iyice bakın."
+          }
+        },
+        {
+          "title": {
+            "de": "Prüfsumme einer Datei",
+            "en": "Checksum of a file",
+            "tr": "Dosyanın sağlama toplamı"
+          },
+          "text": "sha256sum {{file}}",
+          "hint": {
+            "de": "Auf beiden Servern ausführen. Sind die Werte gleich, ist die Kopie fehlerfrei.",
+            "en": "Run it on both servers. If the values match, the copy is intact.",
+            "tr": "İki sunucuda da çalıştırın. Değerler aynıysa kopya hatasızdır."
+          }
+        },
+        {
+          "title": {
+            "de": "Ordner in ein Archiv packen",
+            "en": "Pack a folder into an archive",
+            "tr": "Klasörü arşive koy"
+          },
+          "text": "tar czf {{archive}}.tar.gz {{folder}}",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Archiv entpacken",
+            "en": "Unpack an archive",
+            "tr": "Arşivi aç"
+          },
+          "text": "tar xzf {{file}} -C {{target}}",
+          "changes": true,
+          "hint": {
+            "de": "Der Zielordner muss schon da sein. Gleichnamige Dateien werden überschrieben.",
+            "en": "The destination folder must exist. Files with the same name are overwritten.",
+            "tr": "Hedef klasör önceden bulunmalı. Aynı isimli dosyaların üzerine yazılır."
+          }
+        },
+        {
+          "title": {
+            "de": "Mac: Datei auf den Server",
+            "en": "Mac: file to the server",
+            "tr": "Mac: Dosyayı sunucuya gönder"
+          },
+          "text": "scp -P {{ssh_port}} {{source}} {{user}}@{{host}}:{{target}}",
+          "mac": true,
+          "hint": {
+            "de": "Einfacher geht es über „Dateien (SFTP)“.",
+            "en": "“Files (SFTP)” is easier.",
+            "tr": "Daha kolayı “Dosyalar (SFTP)” kısmındadır."
+          }
+        },
+        {
+          "title": {
+            "de": "Mac: Ordner vom Server holen",
+            "en": "Mac: folder from the server",
+            "tr": "Mac: Klasörü sunucudan al"
+          },
+          "text": "scp -r -P {{ssh_port}} {{user}}@{{host}}:{{source}} {{target}}",
+          "mac": true
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "title": {
+        "de": "Docker",
+        "en": "Docker",
+        "tr": "Docker"
+      },
+      "commands": [
+        {
+          "title": {
+            "de": "Laufende Container",
+            "en": "Running containers",
+            "tr": "Çalışan konteynerler"
+          },
+          "text": "docker ps"
+        },
+        {
+          "title": {
+            "de": "Alle Container",
+            "en": "All containers",
+            "tr": "Bütün konteynerler"
+          },
+          "text": "docker ps -a"
+        },
+        {
+          "title": {
+            "de": "Protokoll eines Containers",
+            "en": "Log of a container",
+            "tr": "Konteyner kayıtları"
+          },
+          "text": "docker logs --tail 100 {{container}}"
+        },
+        {
+          "title": {
+            "de": "Protokoll live mitlesen",
+            "en": "Follow a container log",
+            "tr": "Kayıtları canlı izle"
+          },
+          "text": "docker logs -f --tail 50 {{container}}",
+          "hint": {
+            "de": "Beenden mit Strg+C.",
+            "en": "Stop with Ctrl+C.",
+            "tr": "Ctrl+C ile biter."
+          }
+        },
+        {
+          "title": {
+            "de": "Auslastung der Container",
+            "en": "Container load",
+            "tr": "Konteynerlerin yükü"
+          },
+          "text": "docker stats --no-stream"
+        },
+        {
+          "title": {
+            "de": "In den Container wechseln",
+            "en": "Enter a container",
+            "tr": "Konteynerin içine gir"
+          },
+          "text": "docker exec -it {{container}} sh",
+          "hint": {
+            "de": "Zurück mit exit.",
+            "en": "Leave with exit.",
+            "tr": "exit ile geri dönülür."
+          }
+        },
+        {
+          "title": {
+            "de": "Container neu starten",
+            "en": "Restart a container",
+            "tr": "Konteyneri yeniden başlat"
+          },
+          "text": "docker restart {{container}}",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Compose: Zustand",
+            "en": "Compose: status",
+            "tr": "Compose: hâli"
+          },
+          "text": "docker compose ps",
+          "hint": {
+            "de": "Im Ordner mit der Compose-Datei ausführen, das gilt für alle Compose-Befehle.",
+            "en": "Run it in the folder with the Compose file, as with all Compose commands.",
+            "tr": "Compose dosyasının bulunduğu klasörde çalıştırın, bütün Compose komutları için böyledir."
+          }
+        },
+        {
+          "title": {
+            "de": "Compose: starten",
+            "en": "Compose: start",
+            "tr": "Compose: başlat"
+          },
+          "text": "docker compose up -d",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Compose: aktualisieren",
+            "en": "Compose: update",
+            "tr": "Compose: güncelle"
+          },
+          "text": "docker compose pull && docker compose up -d",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Compose: stoppen",
+            "en": "Compose: stop",
+            "tr": "Compose: durdur"
+          },
+          "text": "docker compose stop",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Belegter Platz",
+            "en": "Disk usage",
+            "tr": "Kaplanan yer"
+          },
+          "text": "docker system df"
+        },
+        {
+          "title": {
+            "de": "Unbenutzte Images löschen",
+            "en": "Delete unused images",
+            "tr": "Kullanılmayan imajları sil"
+          },
+          "text": "docker image prune -a",
+          "changes": true,
+          "hint": {
+            "de": "Löscht alle Images, die kein Container benutzt.",
+            "en": "Deletes all images no container uses.",
+            "tr": "Hiçbir konteynerin kullanmadığı bütün imajları siler."
+          }
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "title": {
+        "de": "Web und Datenbank",
+        "en": "Web and database",
+        "tr": "Web ve veritabanı"
+      },
+      "commands": [
+        {
+          "title": {
+            "de": "Nginx prüfen",
+            "en": "Check Nginx",
+            "tr": "Nginx ayarlarını kontrol et"
+          },
+          "text": "sudo nginx -t"
+        },
+        {
+          "title": {
+            "de": "Nginx prüfen und neu laden",
+            "en": "Check and reload Nginx",
+            "tr": "Nginx: kontrol et ve yenile"
+          },
+          "text": "sudo nginx -t && sudo systemctl reload nginx",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Nginx-Fehler",
+            "en": "Nginx errors",
+            "tr": "Nginx hataları"
+          },
+          "text": "sudo tail -n 100 /var/log/nginx/error.log"
+        },
+        {
+          "title": {
+            "de": "Apache prüfen und neu laden",
+            "en": "Check and reload Apache",
+            "tr": "Apache: kontrol et ve yenile"
+          },
+          "text": "sudo apache2ctl configtest && sudo systemctl reload apache2",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Antwort einer Webseite",
+            "en": "Response of a website",
+            "tr": "Web sayfasının cevabı"
+          },
+          "text": "curl -sSIL https://{{domain}}"
+        },
+        {
+          "title": {
+            "de": "Zertifikat: gültig bis",
+            "en": "Certificate: valid until",
+            "tr": "Sertifika ne zamana kadar?"
+          },
+          "text": "echo | openssl s_client -connect {{domain}}:443 -servername {{domain}} 2>/dev/null | openssl x509 -noout -subject -enddate"
+        },
+        {
+          "title": {
+            "de": "Certbot: Zertifikate",
+            "en": "Certbot: certificates",
+            "tr": "Certbot: sertifikalar"
+          },
+          "text": "sudo certbot certificates"
+        },
+        {
+          "title": {
+            "de": "Certbot: Verlängerung proben",
+            "en": "Certbot: test renewal",
+            "tr": "Certbot: yenileme provası"
+          },
+          "text": "sudo certbot renew --dry-run"
+        },
+        {
+          "title": {
+            "de": "MySQL sichern",
+            "en": "Back up MySQL",
+            "tr": "MySQL yedeği al"
+          },
+          "text": "mysqldump --single-transaction {{database}} | gzip > ~/{{database}}-$(date +%F).sql.gz",
+          "hint": {
+            "de": "Legt die Sicherung mit Datum in deinen eigenen Ordner.",
+            "en": "Puts the dated backup into your home folder.",
+            "tr": "Yedeği, adında tarihle, ana klasörünüze koyar."
+          }
+        },
+        {
+          "title": {
+            "de": "PostgreSQL sichern",
+            "en": "Back up PostgreSQL",
+            "tr": "PostgreSQL yedeği al"
+          },
+          "text": "pg_dump {{database}} | gzip > ~/{{database}}-$(date +%F).sql.gz",
+          "hint": {
+            "de": "Legt die Sicherung mit Datum in deinen eigenen Ordner.",
+            "en": "Puts the dated backup into your home folder.",
+            "tr": "Yedeği, adında tarihle, ana klasörünüze koyar."
+          }
+        },
+        {
+          "title": {
+            "de": "WordPress: Updates anzeigen",
+            "en": "WordPress: show updates",
+            "tr": "WordPress: güncellemeleri göster"
+          },
+          "text": "wp core check-update; wp plugin list --update=available",
+          "hint": {
+            "de": "Im Ordner der Webseite ausführen.",
+            "en": "Run it in the folder of the website.",
+            "tr": "Sitenin klasöründe çalıştırın."
+          }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": {
+        "de": "Sicherheit und Netz",
+        "en": "Security and network",
+        "tr": "Emniyet ve ağ"
+      },
+      "commands": [
+        {
+          "title": {
+            "de": "Offene Ports",
+            "en": "Open ports",
+            "tr": "Açık portlar"
+          },
+          "text": "sudo ss -tulpn"
+        },
+        {
+          "title": {
+            "de": "Netzwerkadressen",
+            "en": "Network addresses",
+            "tr": "Ağ adresleri"
+          },
+          "text": "ip -br address"
+        },
+        {
+          "title": {
+            "de": "Firewall: Regeln",
+            "en": "Firewall: rules",
+            "tr": "Firewall: kaideler"
+          },
+          "text": "sudo ufw status numbered"
+        },
+        {
+          "title": {
+            "de": "Firewall: Port öffnen",
+            "en": "Firewall: open a port",
+            "tr": "Firewall: port aç"
+          },
+          "text": "sudo ufw allow {{port}}/tcp",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Fail2ban: Übersicht",
+            "en": "Fail2ban: overview",
+            "tr": "Fail2ban: umumî bakış"
+          },
+          "text": "sudo fail2ban-client status"
+        },
+        {
+          "title": {
+            "de": "Fail2ban: ein Bereich",
+            "en": "Fail2ban: one jail",
+            "tr": "Fail2ban: tek bölüm"
+          },
+          "text": "sudo fail2ban-client status {{jail}}"
+        },
+        {
+          "title": {
+            "de": "Fail2ban: Adresse freigeben",
+            "en": "Fail2ban: unban an address",
+            "tr": "Fail2ban: adresin yasağını kaldır"
+          },
+          "text": "sudo fail2ban-client unban {{address}}",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Fehlgeschlagene Anmeldungen",
+            "en": "Failed sign-ins",
+            "tr": "Reddedilen girişler"
+          },
+          "text": "sudo journalctl _COMM=sshd _COMM=sshd-session --since today --no-pager | grep -Ei \"failed|invalid\" | tail -30"
+        },
+        {
+          "title": {
+            "de": "Letzte Anmeldungen",
+            "en": "Recent sign-ins",
+            "tr": "Son girişler"
+          },
+          "text": "last -n 20"
+        },
+        {
+          "title": {
+            "de": "Wer ist angemeldet?",
+            "en": "Who is signed in?",
+            "tr": "Şu an kim içeride?"
+          },
+          "text": "who"
+        },
+        {
+          "title": {
+            "de": "SSH-Einstellungen prüfen",
+            "en": "Check the SSH settings",
+            "tr": "SSH ayarlarını kontrol et"
+          },
+          "text": "sudo sshd -t && echo OK"
+        },
+        {
+          "title": {
+            "de": "DNS abfragen",
+            "en": "Look up DNS",
+            "tr": "DNS sorgula"
+          },
+          "text": "dig +short {{domain}}"
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "title": {
+        "de": "Unsere Befehle",
+        "en": "Our commands",
+        "tr": "Bizim komutlar"
+      },
+      "commands": [
+        {
+          "title": {
+            "de": "Läuft der Dienst?",
+            "en": "Is the service running?",
+            "tr": "Servis çalışıyor mu?"
+          },
+          "text": "systemctl is-active {{service}}"
+        },
+        {
+          "title": {
+            "de": "Einstellungen eines Dienstes",
+            "en": "Settings of a service",
+            "tr": "Servisin ayarları"
+          },
+          "text": "systemctl cat {{service}} --no-pager"
+        },
+        {
+          "title": {
+            "de": "Zustand eines Containers",
+            "en": "State of a container",
+            "tr": "Konteynerin hâli"
+          },
+          "text": "docker inspect -f '{{.State.Status}}, {{.State.StartedAt}}' {{container}}"
+        },
+        {
+          "title": {
+            "de": "Große Dateien finden",
+            "en": "Find large files",
+            "tr": "Büyük dosyaları bul"
+          },
+          "text": "sudo find {{folder}} -xdev -type f -size +500M -exec ls -lh {} +"
+        },
+        {
+          "title": {
+            "de": "Nextcloud: Zustand",
+            "en": "Nextcloud: status",
+            "tr": "Nextcloud: hâli"
+          },
+          "text": "sudo -u www-data php {{path}}/occ status"
+        },
+        {
+          "title": {
+            "de": "Nextcloud: Wartung an",
+            "en": "Nextcloud: maintenance on",
+            "tr": "Nextcloud: bakımı aç"
+          },
+          "text": "sudo -u www-data php {{path}}/occ maintenance:mode --on",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Nextcloud: Wartung aus",
+            "en": "Nextcloud: maintenance off",
+            "tr": "Nextcloud: bakımı kapat"
+          },
+          "text": "sudo -u www-data php {{path}}/occ maintenance:mode --off",
+          "changes": true
+        },
+        {
+          "title": {
+            "de": "Restic: Sicherungen",
+            "en": "Restic: backups",
+            "tr": "Restic: yedekler"
+          },
+          "text": "restic -r {{repo}} snapshots"
+        },
+        {
+          "title": {
+            "de": "Borg: Sicherungen",
+            "en": "Borg: backups",
+            "tr": "Borg: yedekler"
+          },
+          "text": "borg list {{repo}}"
+        },
+        {
+          "title": {
+            "de": "Mail-Warteschlange",
+            "en": "Mail queue",
+            "tr": "Mail kuyruğu"
+          },
+          "text": "sudo postqueue -p"
+        },
+        {
+          "title": {
+            "de": "PM2: Programme",
+            "en": "PM2: processes",
+            "tr": "PM2: programlar"
+          },
+          "text": "pm2 status"
+        }
+      ]
+    }
+  ]
+}

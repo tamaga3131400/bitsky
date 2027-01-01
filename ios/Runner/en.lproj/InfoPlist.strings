@@ -1,0 +1,2 @@
+"NSFaceIDUsageDescription" = "So that only you can open Bitsky.";
+"NSLocalNetworkUsageDescription" = "Bitsky connects to servers on your network.";

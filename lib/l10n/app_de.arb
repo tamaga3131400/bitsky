@@ -1,0 +1,711 @@
+{
+  "@@locale": "de",
+  "navServers": "Server",
+  "navTerminal": "Terminal",
+  "navCommands": "Befehle",
+  "navSettings": "Einstellungen",
+  "search": "Suchen",
+  "addServer": "Server hinzufügen",
+  "noServers": "Noch keine Server",
+  "noMatches": "Nichts gefunden",
+  "openTabs": "{count, plural, =1{1 Tab} other{{count} Tabs}}",
+  "@openTabs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noSessions": "Keine offene Verbindung",
+  "noSessionsHint": "Wähle einen Server, um dich zu verbinden.",
+  "connecting": "Verbinde mit {name} …",
+  "@connecting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "disconnected": "Verbindung beendet",
+  "reconnect": "Neu verbinden",
+  "newTab": "Neuer Tab",
+  "closeTab": "Tab schließen",
+  "commandSearch": "Befehl suchen",
+  "clearSearch": "Suche leeren",
+  "allCommands": "Alle",
+  "ownCommands": "Eigene",
+  "commandAdd": "Eigener Befehl",
+  "commandEdit": "Befehl ändern",
+  "commandText": "Befehl",
+  "commandTextHint": "Mit {example} fragt die App vor dem Einfügen nach einem Wert. Mehrere Befehle verbindest du mit &&.",
+  "commandHint": "Erklärung (freiwillig)",
+  "commandAsk": "Vor dem Ausführen nachfragen",
+  "commandAskHint": "Für Befehle, die etwas ändern oder löschen",
+  "commandChanges": "Ändert etwas, die App fragt vorher nach",
+  "commandForMac": "Dieser Befehl gehört ins Terminal deines Macs, nicht auf den Server.",
+  "commandNotConnected": "Gerade ist kein Server verbunden. Du kannst den Befehl kopieren.",
+  "commandInsert": "Einfügen",
+  "commandRun": "Ausführen",
+  "commandConfirm": "Auf „{server}“ ausführen?",
+  "commandTarget": "Geht an: {server}",
+  "commandNoMatches": "Nichts gefunden. Weitere Befehle schaltest du unter „Pakete“ ein.",
+  "packs": "Pakete",
+  "packAlwaysOn": "Immer eingeschaltet",
+  "packCount": "{count, plural, =1{1 Befehl} other{{count} Befehle}}",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "appearance": "Aussehen",
+  "themeSystem": "System",
+  "themeLight": "Hell",
+  "themeDark": "Dunkel",
+  "terminalAlwaysDark": "Terminal immer dunkel",
+  "openSection": "Offen",
+  "trust": "Vertrauen",
+  "cancel": "Abbrechen",
+  "hostKeyUnknownTitle": "Diesem Server vertrauen?",
+  "hostKeyUnknownBody": "Du verbindest dich zum ersten Mal mit {host}. Vergleiche den Fingerabdruck, wenn du ihn kennst.",
+  "hostKeyChangedTitle": "Achtung: Schlüssel geändert",
+  "hostKeyChangedBody": "{host} weist sich mit einem anderen Schlüssel aus als bisher. Das passiert nach einer Neuinstallation, kann aber auch ein Angriff sein. Die Verbindung wurde gestoppt.\n\nHast du den Server selbst neu installiert? Dann kannst du den alten Fingerabdruck beim Server unter „Bearbeiten“ vergessen.",
+  "failureUnreachable": "Server nicht erreichbar",
+  "failureAuth": "Anmeldung abgelehnt",
+  "failureOther": "Verbindung fehlgeschlagen",
+  "@hostKeyUnknownBody": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@hostKeyChangedBody": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "keyLeft": "Pfeil links",
+  "keyDown": "Pfeil runter",
+  "keyUp": "Pfeil hoch",
+  "keyRight": "Pfeil rechts",
+  "hideKeyboard": "Tastatur ausblenden",
+  "reconnecting": "Verbindung unterbrochen. Verbinde neu …",
+  "failureInterrupted": "Der Server hat die Verbindung getrennt",
+  "failureBadKey": "Der Schlüssel ist beschädigt oder hat ein fremdes Format",
+  "passwordFor": "Passwort für {name}",
+  "passphraseFor": "Passphrase für {name}",
+  "password": "Passwort",
+  "passphrase": "Passphrase",
+  "wrongPassword": "Das Passwort stimmt nicht",
+  "wrongPassphrase": "Die Passphrase stimmt nicht",
+  "passwordRejected": "Der Server hat das Passwort abgelehnt",
+  "paneFiles": "Dateien (SFTP)",
+  "fieldLogin": "Anmeldung",
+  "loginPasswordSaved": "Passwort gespeichert",
+  "loginKeyNamed": "Schlüssel „{name}“",
+  "loginAsked": "Passwort wird abgefragt",
+  "statusReady": "Noch nicht verbunden",
+  "statusConnected": "Verbunden seit {time}",
+  "statusClosed": "Getrennt seit {time}",
+  "statusFailed": "Nicht verbunden",
+  "statusConnecting": "Verbindet …",
+  "statusReconnecting": "Verbindet neu …",
+  "statusWaiting": "Wartet auf dich",
+  "thisMac": "Dieser Mac",
+  "refresh": "Neu laden",
+  "homeFolder": "Eigener Ordner",
+  "newFolder": "Neuer Ordner",
+  "upload": "Hochladen",
+  "download": "Herunterladen",
+  "uploadFile": "{name} hochladen",
+  "downloadFile": "{name} herunterladen",
+  "moreFor": "Mehr zu {name}",
+  "rename": "Umbenennen",
+  "editText": "Bearbeiten",
+  "emptyFolder": "Der Ordner ist leer",
+  "tryAgain": "Noch einmal versuchen",
+  "close": "Schließen",
+  "dismiss": "Ausblenden",
+  "today": "Heute, {time}",
+  "localFolderFailed": "Diesen Ordner darf die App nicht lesen",
+  "nameInvalid": "Der Name darf keinen Schrägstrich enthalten",
+  "replace": "Ersetzen",
+  "replaceTitle": "„{name}“ gibt es dort schon",
+  "replaceFileBody": "Die vorhandene Datei wird überschrieben.",
+  "replaceFolderBody": "Die Ordner werden zusammengeführt. Dateien mit gleichem Namen werden überschrieben, alle anderen bleiben.",
+  "deleteFileTitle": "„{name}“ löschen?",
+  "deleteFileBody": "Das lässt sich auf dem Server nicht rückgängig machen.",
+  "deleteFolderBody": "Der Ordner wird mit seinem ganzen Inhalt gelöscht. Das lässt sich auf dem Server nicht rückgängig machen.",
+  "transfersWaiting": "noch {count}",
+  "fileNotFound": "Das gibt es auf dem Server nicht mehr",
+  "fileDenied": "Dafür fehlen dir auf dem Server die Rechte",
+  "fileExists": "Unter diesem Namen gibt es schon etwas",
+  "fileChanged": "Die Datei wurde inzwischen geändert",
+  "fileChangedBody": "Jemand oder ein Programm auf dem Server hat sie nach dem Öffnen geändert. Überschreiben verwirft diese Änderung.",
+  "overwrite": "Überschreiben",
+  "fileNotText": "Das ist keine Textdatei, oder sie ist zu groß zum Bearbeiten",
+  "fileUnsupported": "Dieser Server bietet keinen Zugriff auf Dateien an (SFTP)",
+  "fileLost": "Keine Verbindung zum Server",
+  "fileOther": "Das hat nicht geklappt",
+  "saved": "Gesichert",
+  "discard": "Verwerfen",
+  "discardTitle": "Änderungen verwerfen?",
+  "discardBody": "Du hast noch nicht gesichert.",
+  "mixedLineBreaks": "Diese Datei hat gemischte Zeilenenden. Beim Sichern werden sie vereinheitlicht.",
+  "failureInterruptedHint": "Nach falschen Anmeldungen sperren viele Server für kurze Zeit. Warte einen Moment und versuche es dann noch einmal.",
+  "importWithJump": "über {name}",
+  "importWithPorts": "{count, plural, =1{1 Port} other{{count} Ports}}",
+  "panePorts": "Ports",
+  "portAdd": "Port weiterleiten",
+  "portEdit": "Weiterleitung ändern",
+  "portsEmpty": "Noch keine Weiterleitung",
+  "portsEmptyHint": "Öffne eine Webseite oder Datenbank des Servers auf diesem Gerät, als liefe sie hier.",
+  "portsBackgroundHint": "Weiterleitungen laufen nur, solange die App offen ist.",
+  "portDialogHint": "Der Dienst des Servers ist danach auf diesem Gerät unter 127.0.0.1 erreichbar, und nur hier.",
+  "portRemote": "Port auf dem Server",
+  "portLocal": "Port auf diesem Gerät",
+  "portHost": "Adresse, vom Server aus gesehen",
+  "portHostHint": "„localhost“ ist der Server selbst.",
+  "portName": "Name (freiwillig)",
+  "portOpen": "Offen unter {address}",
+  "portOff": "Aus",
+  "portWaiting": "Startet, sobald der Server verbunden ist",
+  "portCopy": "Adresse kopieren",
+  "portCopied": "{address} kopiert",
+  "portInUse": "Port {port} ist auf diesem Gerät schon belegt. Wähle einen anderen.",
+  "portNotAllowed": "Port {port} ist auf diesem Gerät gesperrt. Nimm einen ab 1024.",
+  "portDenied": "Der Server erlaubt keine Weiterleitung (AllowTcpForwarding).",
+  "portNoAnswer": "Auf {target} hat nichts geantwortet. Läuft der Dienst?",
+  "portOther": "Die Weiterleitung hat nicht geklappt",
+  "fieldJump": "Verbinden über",
+  "jumpDirect": "Direkt",
+  "fieldJumpHint": "Zuerst verbindet sich die App mit diesem Server und von dort aus weiter.",
+  "deleteServerJump": "{count, plural, =1{Ein Server wird} other{{count} Server werden}} bisher über diesen erreicht und danach direkt verbunden.",
+  "failureForwarding": "Der Sprungserver leitet nicht weiter",
+  "failureForwardingHint": "Beim Weg zu „{name}“ hat der Sprungserver die Weiterleitung abgelehnt. Dort muss „AllowTcpForwarding yes“ eingestellt sein.",
+  "failureAtJump": "Betrifft den Sprungserver „{name}“.",
+  "passwordPromptHint": "Meldest du dich mit einem Schlüssel an? Dann trage ihn unter „Server bearbeiten“ ein.",
+  "passphrasePromptHint": "Dieser Schlüssel ist mit einer eigenen Passphrase geschützt. Das ist nicht das Passwort des Servers.",
+  "failureAuthHint": "Der Server lässt den Benutzer „{user}“ mit diesem Schlüssel nicht herein. Prüfe, ob der Benutzer stimmt und ob es der richtige Schlüssel ist.",
+  "rememberSecret": "Merken",
+  "connect": "Verbinden",
+  "show": "Anzeigen",
+  "hide": "Verbergen",
+  "open": "Öffnen",
+  "save": "Sichern",
+  "edit": "Bearbeiten",
+  "delete": "Löschen",
+  "add": "Hinzufügen",
+  "more": "Mehr",
+  "newServer": "Neuer Server",
+  "editServer": "Server bearbeiten",
+  "fieldIcon": "Symbol",
+  "fieldName": "Name",
+  "fieldNameHint": "Leer lassen, dann steht hier die Adresse",
+  "fieldGroup": "Gruppe",
+  "fieldHost": "Adresse",
+  "fieldPort": "Port",
+  "fieldUser": "Benutzer",
+  "fieldRequired": "Fehlt noch",
+  "fieldHostInvalid": "Ohne Leerzeichen, nur die Adresse",
+  "fieldPortInvalid": "1 bis 65535",
+  "loginPassword": "Passwort",
+  "loginKey": "Schlüssel",
+  "passwordOptional": "Leer lassen, dann fragt die App beim Verbinden",
+  "passwordKept": "Gespeichert. Leer lassen, um es zu behalten",
+  "keyChoose": "Schlüssel wählen",
+  "keyNone": "Noch kein Schlüssel gespeichert",
+  "tmuxTitle": "Mit tmux weiterlaufen",
+  "tmuxHint": "Reißt die Verbindung ab, läuft deine Sitzung auf dem Server weiter. Dafür muss dort tmux installiert sein.",
+  "forgetHostKey": "Fingerabdruck vergessen",
+  "forgetHostKeyBody": "Beim nächsten Verbinden zeigt die App den neuen Fingerabdruck und fragt dich. Mach das nur, wenn du weißt, warum er sich geändert hat.",
+  "forget": "Vergessen",
+  "forgotHostKey": "Fingerabdruck vergessen",
+  "deleteServerTitle": "{name} löschen?",
+  "deleteServerBody": "Der Eintrag und seine Anmeldung werden aus der App gelöscht. Auf dem Server selbst ändert sich nichts.",
+  "keysTitle": "Schlüssel",
+  "keysHint": "Private SSH-Schlüssel, verschlüsselt auf diesem Gerät",
+  "keyAdd": "Schlüssel hinzufügen",
+  "keyCreate": "Neuen Schlüssel erstellen",
+  "keyCreatePrivate": "Bleibt hier: verschlüsselt in dieser App auf diesem Gerät. Du gibst ihn nie weiter.",
+  "keyCreatePublic": "Kommt auf den Server. Er ist nicht geheim. Nach dem Erstellen kannst du ihn kopieren.",
+  "keyCreated": "Schlüssel ist fertig",
+  "publicKey": "Öffentlicher Schlüssel",
+  "publicKeyHint": "Der Server muss diesen Schlüssel kennen, sonst lehnt er dich ab. Verbinde dich wie bisher, füge den Befehl im Terminal ein und drücke Enter. Er ergänzt die Datei ~/.ssh/authorized_keys.",
+  "publicKeyCopyCommand": "Befehl für den Server kopieren",
+  "publicKeyCopy": "Nur den Schlüssel kopieren",
+  "create": "Erstellen",
+  "done": "Fertig",
+  "keyFromFile": "Aus Datei laden",
+  "keyPath": "Oder Pfad eingeben",
+  "keyPathNotFound": "Diese Datei gibt es nicht",
+  "keyPathLoad": "Laden",
+  "keyPem": "Privater Schlüssel",
+  "keyPemHint": "Beginnt mit -----BEGIN",
+  "keyInvalid": "Das ist kein unterstützter privater Schlüssel",
+  "keyLocked": "Mit Passphrase geschützt",
+  "keyPassphraseHint": "Leer lassen, dann fragt die App beim Verbinden",
+  "keyUsedBy": "{count, plural, =0{Nicht benutzt} =1{Von 1 Server benutzt} other{Von {count} Servern benutzt}}",
+  "deleteKeyTitle": "{name} löschen?",
+  "deleteKeyBody": "{count, plural, =0{Kein Server benutzt diesen Schlüssel.} =1{1 Server benutzt diesen Schlüssel und fragt danach nach einem Passwort.} other{{count} Server benutzen diesen Schlüssel und fragen danach nach einem Passwort.}} Das lässt sich nicht rückgängig machen.",
+  "dataSection": "Daten",
+  "importTitle": "Importieren",
+  "importHint": "Server aus anderen Programmen übernehmen",
+  "importTermiusHint": "Server, Passwörter und Schlüssel",
+  "importTermiusFilesHint": "export.json und Schlüssel zusammen auswählen",
+  "importTermiusHelp": "Termius hat keinen eigenen Export. Das freie Programm termius-export liest deine Daten auf diesem Mac aus und schickt nichts ins Internet. Zum Starten brauchst du uv.",
+  "importTermiusStep1": "Beende Termius. Kopiere den Befehl und führe ihn im Terminal aus.",
+  "importTermiusStep2": "Der Mac fragt nach dem Schlüsselbund. Gib dein Mac-Passwort ein und klicke auf „Erlauben“.",
+  "importTermiusStep3": "Wähle hier den neuen Ordner termius-export aus.",
+  "importTermiusWarning": "In dem Ordner stehen deine Passwörter und Schlüssel offen lesbar. Lösche ihn gleich nach dem Import.",
+  "copyCommand": "Befehl kopieren",
+  "chooseFolder": "Ordner wählen",
+  "importLoginAdded": "Fehlendes wird ergänzt",
+  "importLoginReplaced": "Anmeldung wird ersetzt",
+  "importLooseKeys": "{count, plural, =1{1 weiterer Schlüssel} other{{count} weitere Schlüssel}}",
+  "importConfirmKeys": "{count, plural, =1{1 Schlüssel übernehmen} other{{count} Schlüssel übernehmen}}",
+  "importDoneKeys": "{count, plural, =1{1 Schlüssel übernommen} other{{count} Schlüssel übernommen}}",
+  "importTabbyHint": "Datei config.yaml",
+  "importSshFolderHint": "Im Ordner .ssh einfach auf „Öffnen“ klicken",
+  "importSshFilesHint": "config, Schlüssel und known_hosts zusammen auswählen",
+  "importOther": "Andere Datei",
+  "importOtherHint": "Wird automatisch erkannt",
+  "importFailed": "Darin wurden keine Server gefunden. Prüfe, ob es die richtige Datei ist.",
+  "importOpenVault": "Tabby-Tresor öffnen",
+  "importOpenVaultHint": "Übernimmt auch die Passwörter",
+  "importVaultPassword": "Tresor-Passwort aus Tabby",
+  "importAllLocked": "Diese Datei ist ganz verschlüsselt. Öffne zuerst den Tresor.",
+  "importNothing": "Keine Server gefunden",
+  "importAddKeys": "Schlüsseldateien hinzufügen",
+  "importAddKeysHint": "Es fehlen: {names}",
+  "importWithKey": "Schlüssel {name}",
+  "importWithPassword": "mit Passwort",
+  "importKeyMissing": "Schlüssel {name} fehlt",
+  "importExists": "schon vorhanden",
+  "importNotes": "{count, plural, =1{1 Hinweis} other{{count} Hinweise}}",
+  "importConfirm": "{count, plural, =1{1 Server übernehmen} other{{count} Server übernehmen}}",
+  "importDone": "{count, plural, =1{1 Server übernommen} other{{count} Server übernommen}}",
+  "noteJumpHost": "Sprungserver nicht gefunden oder mehrere hintereinander",
+  "notePortForwarding": "Nur Weiterleitungen vom Server auf dieses Gerät werden übernommen",
+  "noteProxy": "Proxy wird nicht unterstützt",
+  "noteNoHost": "Übersprungen, weil die Adresse fehlt",
+  "noteNotSsh": "Übersprungen, weil es keine SSH-Verbindung ist",
+  "noteInclude": "Eingebundene Datei liegt außerhalb der Auswahl",
+  "noteMatch": "Match-Block wird nicht ausgewertet",
+  "noteKeyUnusable": "Schlüssel hat ein fremdes Format",
+  "importCsv": "Tabelle (CSV)",
+  "importCsvHint": "Eine Zeile je Server, zum Beispiel aus Excel",
+  "importMore": "Weitere Programme",
+  "importExperimental": "experimentell",
+  "importMoreHint": "Mit nachgebauten Beispielen getestet, nicht mit echten Dateien aus jedem Programm. Sieh dir die Vorschau deshalb genau an.",
+  "importElectermHint": "Lesezeichen als .json exportieren",
+  "importFileZillaHint": "Datei → Exportieren, nur SFTP-Server",
+  "importITermHint": "Profile als JSON sichern, die ssh starten",
+  "importMobaHint": "Sitzungen als .mxtsessions exportieren",
+  "importMRemoteHint": "Datei confCons.xml",
+  "importPuttyHint": "In regedit HKEY_CURRENT_USER\\Software\\SimonTatham exportieren. Schlüssel (.ppk) gleich mit auswählen",
+  "importRemminaHint": "Dateien aus ~/.local/share/remmina",
+  "importCrtHint": "Tools → Export Settings, als .xml",
+  "importWindowsTerminalHint": "settings.json mit Profilen, die ssh starten",
+  "importWinScpHint": "Konfiguration exportieren (WinSCP.ini)",
+  "importXshellHint": "Datei → Exportieren (.xts) oder einzelne .xsh",
+  "notePasswordLocked": "Passwort ist verschlüsselt. Die App fragt beim ersten Verbinden danach",
+  "noteFileEncrypted": "Die Datei ist ganz verschlüsselt. Sichere sie im Programm einmal ohne Verschlüsselung",
+  "csvColumns": "Spalten zuordnen",
+  "csvColumnsHint": "Falls etwas falsch erkannt wurde",
+  "csvHostMissing": "Wähle, in welcher Spalte die Adresse steht",
+  "csvNoColumn": "Nicht vorhanden",
+  "csvColumn": "Spalte {number}",
+  "csvHost": "Adresse",
+  "csvName": "Name",
+  "csvPort": "Port",
+  "csvUser": "Benutzer",
+  "csvPassword": "Passwort",
+  "csvGroup": "Gruppe",
+  "syncTitle": "Abgleich und Sicherung",
+  "syncHint": "Gleicher Stand auf allen Geräten",
+  "syncNeedsYou": "Ein Speicherort braucht dich",
+  "syncIntro": "Mit dem Abgleich siehst du deine Server, Schlüssel und Befehle auf allen Geräten. Alles wird vorher auf diesem Gerät verschlüsselt. Dafür brauchst du ein Hauptpasswort.",
+  "syncSetPassword": "Hauptpasswort festlegen",
+  "syncChangePassword": "Hauptpasswort ändern",
+  "syncPassword": "Hauptpasswort",
+  "syncPasswordRepeat": "Hauptpasswort wiederholen",
+  "syncPasswordOld": "Bisheriges Hauptpasswort",
+  "syncPasswordAdvice": "Am besten sechs zufällige Wörter. Niemand kann es zurücksetzen, schreib es deshalb auf Papier.",
+  "syncPasswordWeak": "Noch zu leicht zu erraten",
+  "syncPasswordGood": "Gut",
+  "syncPasswordStrong": "Stark",
+  "syncPasswordDifferent": "Die beiden Eingaben sind verschieden",
+  "syncPasswordChanged": "Hauptpasswort geändert. Deine anderen Geräte fragen beim nächsten Abgleich danach. Speichere auch eine neue Sicherung.",
+  "syncAllDone": "Alles aktuell",
+  "syncRunning": "Wird abgeglichen",
+  "syncNoPlaces": "Noch kein Speicherort",
+  "syncNoPlacesHint": "Deine Daten liegen nur auf diesem Gerät",
+  "syncWaiting": "Wartet auf den Abgleich",
+  "syncNow": "Jetzt abgleichen",
+  "syncLastAt": "Zuletzt um {time}",
+  "syncAddPlace": "Speicherort hinzufügen",
+  "syncAddPlaceHint": "Dort liegt nur eine verschlüsselte Datei. Mit zwei Orten bist du auch sicher, wenn einer ausfällt.",
+  "syncNewPlace": "Neuer Server oder Storage Box",
+  "syncNewPlaceHint": "Zuerst als Server anlegen, dann hier auswählen",
+  "syncRemovePlace": "Hier nicht mehr abgleichen",
+  "syncRemovePlaceHint": "Das gilt für alle deine Geräte. Die verschlüsselte Datei auf dem Server bleibt liegen.",
+  "syncUnreachable": "Nicht erreichbar",
+  "syncAuthFailed": "Anmeldung abgelehnt",
+  "syncNoLogin": "Anmeldung fehlt",
+  "syncHostKeyUnknown": "Fingerabdruck bestätigen",
+  "syncHostKeyChanged": "Fingerabdruck hat sich geändert",
+  "syncHostKeyChangedHint": "Der Server weist sich anders aus als bisher. Verbinde dich einmal im Terminal, dort siehst du, was sich geändert hat.",
+  "syncNoFiles": "Kein Zugriff auf Dateien",
+  "syncPasswordNeeded": "Anderes Hauptpasswort",
+  "syncPasswordNeededHint": "Gib das Hauptpasswort ein, das an diesem Speicherort gilt. Danach gilt es auch auf diesem Gerät.",
+  "syncNewerApp": "Aktualisiere Bitsky auf diesem Gerät",
+  "syncDamaged": "Datei ist beschädigt",
+  "syncDamagedHint": "Die Datei ~/.bitsky/vault.bin lässt sich nicht öffnen und bleibt deshalb unberührt. Benenne sie auf dem Server um, dann legt die App beim nächsten Abgleich eine neue an.",
+  "syncFailed": "Hat nicht geklappt",
+  "backupSection": "Sicherungsdatei",
+  "backupSave": "Sicherung speichern",
+  "backupNever": "Für den Notfall und für ein neues Gerät",
+  "backupLast": "Zuletzt am {date}",
+  "backupSaved": "Gespeichert. Schick dir die Datei zum Beispiel per Mail. Ohne Hauptpasswort kann sie niemand lesen.",
+  "backupOpen": "Sicherung öffnen",
+  "backupOpenHint": "Fehlendes kommt dazu, Neueres bleibt",
+  "backupPassword": "Hauptpasswort der Sicherung",
+  "backupWrong": "Das Hauptpasswort stimmt nicht, oder die Datei ist beschädigt",
+  "backupInvalid": "Das ist keine Sicherung von Bitsky",
+  "backupDone": "Sicherung übernommen",
+  "lockSection": "Sicherheit",
+  "lockTitle": "App-Sperre",
+  "lockHint": "Bitsky öffnet sich nur mit Gesicht, Fingerabdruck oder dem Code des Geräts. Verbindungen laufen weiter.",
+  "lockWhen": "Sperren",
+  "lockImmediately": "Sofort beim Verlassen",
+  "lockMinute": "Nach 1 Minute",
+  "lockFiveMinutes": "Nach 5 Minuten",
+  "lockStart": "Nur beim Start der App",
+  "lockNoDeviceCode": "Richte zuerst in den Einstellungen deines Geräts einen Code ein",
+  "lockReason": "Bestätige, dass du es bist",
+  "lockReasonMac": "deine Server anzuzeigen",
+  "lockScreenTitle": "Bitsky ist gesperrt",
+  "unlock": "Entsperren",
+  "noteUserGuessed": "Kein Benutzer angegeben, deshalb eingetragen",
+  "vaultBrokenTitle": "Deine Daten lassen sich nicht öffnen",
+  "vaultBrokenBody": "Der Schlüssel dazu fehlt, oder die Datei ist beschädigt. Hast du gerade den Zugriff auf den Schlüsselbund abgelehnt, dann versuche es noch einmal.",
+  "retry": "Noch einmal versuchen",
+  "startOver": "Neu anfangen",
+  "startOverBody": "Die App beginnt leer. Die alte Datei bleibt auf dem Gerät liegen, wird aber nicht mehr benutzt.",
+  "@failureAuthHint": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteServerJump": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@failureForwardingHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@failureAtJump": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@portOpen": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "@portCopied": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "@portInUse": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "@portNotAllowed": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "@portNoAnswer": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "@importWithJump": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@importWithPorts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@uploadFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@downloadFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@moreFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@today": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@replaceTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteFileTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@transfersWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@loginKeyNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@statusConnected": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@statusClosed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@commandTextHint": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "@commandConfirm": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "@commandTarget": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "@packCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@csvColumn": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@syncLastAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@backupLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@passwordFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@passphraseFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteServerTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@keyUsedBy": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@deleteKeyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteKeyBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@importAddKeysHint": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@importWithKey": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@importKeyMissing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@importNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@importConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@importLooseKeys": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@importConfirmKeys": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@importDoneKeys": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutSection": "Über Bitsky",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutPrivacy": "Datenschutz",
+  "aboutPrivacyHint": "Bitsky sammelt keine Daten",
+  "aboutSource": "Quellcode",
+  "aboutSourceHint": "Bitsky ist frei und quelloffen",
+  "aboutLicenses": "Lizenzen",
+  "aboutLicensesHint": "Die freien Bausteine, aus denen Bitsky besteht"
+}
