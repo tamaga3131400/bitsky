@@ -256,6 +256,9 @@ class DartSshService implements SshService {
         // Das Paket fragt zwar nach, wertet eine fehlende Antwort aber nicht
         // aus. Das übernimmt _DartSshConnection.
         keepAliveInterval: null,
+        // Wie ssh selbst: Lehnt ein Server die Spracheinstellung ab, geht es
+        // ohne sie weiter. Sonst bräche die Verbindung ab.
+        pipelineChannelRequests: true,
         handshakeTimeout: timeout,
         authTimeout: timeout,
         onPasswordRequest: switch (credential) {
